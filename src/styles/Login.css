@@ -1,0 +1,183 @@
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  color: var(--brand-text);
+}
+
+.login-box {
+  background: rgba(247, 255, 247, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 2.5rem;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(7, 59, 76, 0.1);
+  border: 1px solid rgba(247, 255, 247, 0.2);
+  position: relative;
+  z-index: 1;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.travel-icons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.travel-icon {
+  font-size: 1.8rem;
+  color: var(--brand-primary);
+  animation: float 3s infinite ease-in-out;
+}
+
+.travel-icon.main-icon {
+  font-size: 2.5rem;
+  color: var(--brand-secondary);
+}
+
+.title-trip {
+  color: #000000;
+  font-size: 2.5rem;
+  font-weight: 800;
+}
+
+.title-go {
+  color: #000000;
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-left: 0.2rem;
+}
+
+.subtitle {
+  color: #000000;
+  margin-bottom: 2rem;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #000000;
+  font-weight: 600;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid rgba(247, 255, 247, 0.2);
+  border-radius: 10px;
+  background: rgba(247, 255, 247, 0.1);
+  color: var(--brand-text);
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.2);
+}
+
+.form-group input::placeholder {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.login-button {
+  width: 100%;
+  padding: 1rem;
+  background: linear-gradient(45deg, var(--brand-primary), var(--coral-light));
+  color: var(--brand-background);
+  border: none;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+}
+
+.login-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+}
+
+.error-message {
+  background: rgba(231, 76, 60, 0.1);
+  color: #e74c3c;
+  padding: 0.8rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.signup-link {
+  margin-top: 1.5rem;
+  color: #000000;
+  font-weight: 500;
+}
+
+.signup-link a {
+  color: var(--brand-primary);
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.signup-link a:hover {
+  color: var(--coral-dark);
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .login-box {
+    margin: 1rem;
+    padding: 2rem;
+  }
+  
+  .travel-icons {
+    gap: 1rem;
+  }
+  
+  .travel-icon {
+    font-size: 1.5rem;
+  }
+  
+  .travel-icon.main-icon {
+    font-size: 2rem;
+  }
+}

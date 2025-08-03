@@ -1,0 +1,174 @@
+.loader-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  background: rgba(247, 255, 247, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.spinner-container {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.outer-circle {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: rgba(255, 107, 107, 0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: pulse 2s infinite ease-in-out;
+}
+
+.inner-circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(255, 209, 102, 0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: reversePulse 2s infinite ease-in-out;
+}
+
+.plane-icon {
+  font-size: 2rem;
+  color: var(--brand-primary);
+  animation: rotatePlane 4s infinite linear;
+}
+
+.spinner-track,
+.spinner-progress {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.spinner-track circle {
+  fill: none;
+  stroke: rgba(255, 107, 107, 0.1);
+  stroke-width: 4;
+}
+
+.spinner-progress circle {
+  fill: none;
+  stroke: var(--brand-primary);
+  stroke-width: 4;
+  stroke-linecap: round;
+  transform-origin: center;
+  transform: rotate(-90deg);
+  stroke-dasharray: 283;
+  stroke-dashoffset: 283;
+  animation: progress 2s infinite linear;
+}
+
+.loading-text {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #000000;
+  display: flex;
+  align-items: center;
+}
+
+.dots span {
+  opacity: 0;
+  animation: dots 1.5s infinite;
+  margin-left: 2px;
+}
+
+.dots span:nth-child(2) {
+  animation-delay: 0.5s;
+}
+
+.dots span:nth-child(3) {
+  animation-delay: 1s;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    background: rgba(255, 107, 107, 0.1);
+  }
+  50% {
+    transform: scale(1.1);
+    background: rgba(255, 107, 107, 0.2);
+  }
+}
+
+@keyframes reversePulse {
+  0%, 100% {
+    transform: scale(1);
+    background: rgba(255, 209, 102, 0.2);
+  }
+  50% {
+    transform: scale(0.9);
+    background: rgba(255, 209, 102, 0.3);
+  }
+}
+
+@keyframes rotatePlane {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes progress {
+  0% {
+    stroke-dashoffset: 283;
+  }
+  50% {
+    stroke-dashoffset: 141;
+  }
+  100% {
+    stroke-dashoffset: 283;
+  }
+}
+
+@keyframes dots {
+  0%, 100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Glass effect for loader container */
+.loader-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    45deg,
+    rgba(255, 107, 107, 0.1),
+    rgba(255, 209, 102, 0.1)
+  );
+  z-index: -1;
+}

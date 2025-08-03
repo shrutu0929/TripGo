@@ -1,0 +1,166 @@
+.unified-star-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+}
+
+.unified-star-background.primary {
+  background: linear-gradient(135deg,
+    #FF6B6B 0%,
+    #FF8585 50%,
+    #FFD166 100%
+  );
+}
+
+.unified-star-background.secondary {
+  background: linear-gradient(135deg,
+    #FFD166 0%,
+    #FFE19C 50%,
+    #06D6A0 100%
+  );
+}
+
+.unified-star-background.accent {
+  background: linear-gradient(135deg,
+    #06D6A0 0%,
+    #39E8BC 50%,
+    #FF6B6B 100%
+  );
+}
+
+.unified-star-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.unified-star {
+  position: absolute;
+  border-radius: 50%;
+  animation: starTwinkle 3s infinite ease-in-out;
+}
+
+.unified-star.primary {
+  background: #F7FFF7;
+  box-shadow: 0 0 3px #F7FFF7,
+              0 0 5px #FF6B6B,
+              0 0 8px #FFD166;
+}
+
+.unified-star.secondary {
+  background: #F7FFF7;
+  box-shadow: 0 0 3px #F7FFF7,
+              0 0 5px #FFD166,
+              0 0 8px #06D6A0;
+}
+
+.unified-star.accent {
+  background: #F7FFF7;
+  box-shadow: 0 0 3px #F7FFF7,
+              0 0 5px #06D6A0,
+              0 0 8px #FF6B6B;
+}
+
+.unified-shooting-star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  animation: shootingStar 15s infinite ease-out;
+  opacity: 0;
+  transform: rotate(45deg);
+}
+
+.unified-shooting-star::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 1px;
+  background: linear-gradient(90deg, #F7FFF7, transparent);
+}
+
+.unified-gradient-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: overlay;
+}
+
+.unified-gradient-overlay.primary {
+  background: radial-gradient(circle at center,
+    rgba(255, 107, 107, 0) 0%,
+    rgba(255, 133, 133, 0.2) 50%,
+    rgba(255, 209, 102, 0.4) 100%
+  );
+}
+
+.unified-gradient-overlay.secondary {
+  background: radial-gradient(circle at center,
+    rgba(255, 209, 102, 0) 0%,
+    rgba(255, 225, 156, 0.2) 50%,
+    rgba(6, 214, 160, 0.4) 100%
+  );
+}
+
+.unified-gradient-overlay.accent {
+  background: radial-gradient(circle at center,
+    rgba(6, 214, 160, 0) 0%,
+    rgba(57, 232, 188, 0.2) 50%,
+    rgba(255, 107, 107, 0.4) 100%
+  );
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes shootingStar {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(45deg);
+  }
+  10% {
+    opacity: 1;
+  }
+  20% {
+    opacity: 0;
+    transform: translate(200px, 200px) rotate(45deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(200px, 200px) rotate(45deg);
+  }
+}
+
+/* Glass effect for cards and containers */
+.glass-card {
+  background: rgba(247, 255, 247, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(247, 255, 247, 0.2);
+  box-shadow: 0 8px 32px rgba(7, 59, 76, 0.1);
+  color: var(--brand-text);
+}

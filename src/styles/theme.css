@@ -1,0 +1,65 @@
+:root {
+  /* Brand Colors */
+  --brand-primary: #FF6B6B;    /* Vibrant Coral */
+  --brand-secondary: #FFD166;  /* Sunny Yellow */
+  --brand-accent: #06D6A0;     /* Mint Green */
+  --brand-background: #F7FFF7; /* Soft White */
+  --brand-text: #000000;       /* Black */
+  
+  /* Supporting Colors */
+  --coral-light: #FF8585;
+  --coral-dark: #FF5151;
+  --yellow-light: #FFE19C;
+  --yellow-dark: #FFC233;
+  --mint-light: #39E8BC;
+  --mint-dark: #04B485;
+  
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, 
+    var(--brand-primary) 0%,
+    var(--coral-light) 100%
+  );
+  
+  --gradient-secondary: linear-gradient(135deg,
+    var(--brand-secondary) 0%,
+    var(--yellow-light) 100%
+  );
+
+  --gradient-accent: linear-gradient(135deg,
+    var(--brand-accent) 0%,
+    var(--mint-light) 100%
+  );
+
+  /* Glass Effect */
+  --glass-background: rgba(247, 255, 247, 0.1);
+  --glass-border: rgba(247, 255, 247, 0.2);
+  --glass-shadow: 0 8px 32px rgba(7, 59, 76, 0.1);
+
+  /* Star Colors */
+  --star-primary: #FFFFFF;
+  --star-secondary: rgba(255, 107, 107, 0.8);
+  --star-accent: rgba(6, 214, 160, 0.8);
+
+  /* Text Colors */
+  --text-primary: var(--brand-text);
+  --text-light: var(--brand-background);
+  --text-muted: rgba(7, 59, 76, 0.7);
+
+  /* Spacing */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s ease;
+}
