@@ -7,6 +7,7 @@ import About from './pages/About';
 import Contact from './pages/Contact';
 import Login from './pages/Login';
 import SignUp from './pages/SignUp';
+import VerifyEmail from './pages/VerifyEmail';
 import FeatureDetails from './components/FeatureDetails';
 import CurtainAnimation from './components/CurtainAnimation';
 import { supabase } from './config/supabaseClient';
@@ -142,6 +143,10 @@ function App() {
                   <SignUp />
                 )
               }
+            />
+            <Route
+              path="/verify"
+              element={<VerifyEmail />}
             />
             <Route
               path="/features/:featureId"

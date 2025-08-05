@@ -1,0 +1,27 @@
+.verification-status {
+  text-align: center;
+  padding: 20px;
+  margin: 20px 0;
+  border-radius: 8px;
+}
+
+.verification-status.pending {
+  background-color: rgba(255, 193, 7, 0.1);
+  border: 1px solid #ffc107;
+}
+
+.verification-status.success {
+  background-color: rgba(40, 167, 69, 0.1);
+  border: 1px solid #28a745;
+}
+
+.verification-status.error {
+  background-color: rgba(220, 53, 69, 0.1);
+  border: 1px solid #dc3545;
+}
+
+.verification-status p {
+  margin: 0;
+  padding: 10px 0;
+  color: #fff;
+}
